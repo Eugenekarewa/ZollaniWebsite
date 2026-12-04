@@ -693,6 +693,11 @@ export default async function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {partners.map((p) => (
                 <div key={p.id} className="rounded-2xl border border-cream-border bg-white p-5">
+                  {p.logoUrl && (
+                    <div className="relative mb-4 h-16 w-full">
+                      <img src={p.logoUrl} alt={`${p.name} logo`} className="h-full w-full object-contain" />
+                    </div>
+                  )}
                   <p className="font-bold text-sm text-brand-dark">{p.name}</p>
                   <p className="mt-1 text-xs text-brand-muted">{p.description}</p>
                 </div>

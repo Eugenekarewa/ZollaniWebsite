@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import type { ParsedWhatsAppProduct } from "@/lib/whatsapp-parser";
 import { ProductPhoto } from "@/components/shop/ProductPhoto";
+import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import {
   publishDraftAction,
   deleteDraftAction,
@@ -55,7 +56,6 @@ export default function AdminShopClient({
     "HP EliteBook 840 G7\nPrice: KES 48,000\nCategory: Refurbished Laptop\nSpecs: Core i5 10th Gen, 16GB DDR4 RAM, 512GB NVMe SSD, 14.0\" FHD Anti-Glare\nCondition: Ex-UK Grade A\nWarranty: 6 Months Warranty\nDescription: Clean business ultrabook with original 65W HP charger and licensed Windows 11 Pro."
   );
   const [simSender, setSimSender] = useState("+254768551914");
-  const [simImageFile, setSimImageFile] = useState<File | null>(null);
   const [simImageUrl, setSimImageUrl] = useState("");
   const [simLoading, setSimLoading] = useState(false);
   const [simAlert, setSimAlert] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -163,11 +163,7 @@ export default function AdminShopClient({
       const formData = new FormData();
       formData.append("message", simMessage);
       formData.append("senderPhone", simSender);
-      if (simImageFile) {
-        formData.append("file", simImageFile);
-      } else {
-        formData.append("imageUrl", simImageUrl);
-      }
+      formData.append("imageUrl", simImageUrl);
 
       const res = await fetch("/api/whatsapp/simulate", {
         method: "POST",
@@ -664,16 +660,13 @@ export default function AdminShopClient({
                     </select>
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-brand-slate">Image URL</label>
-                    <input
-                      type="text"
-                      value={manualForm.imageUrl}
-                      onChange={(e) => handleManualChange("imageUrl", e.target.value)}
-                      placeholder="Optional image URL"
-                      className="rounded-xl border border-cream-border px-3 py-2 text-xs focus:outline-teal-brand"
-                    />
-                  </div>
+                  <ImageUploadField
+                    name="imageUrl"
+                    label="Product image"
+                    uploadEndpoint="/api/product-upload"
+                    value={manualForm.imageUrl}
+                    onChange={(url) => handleManualChange("imageUrl", url)}
+                  />
 
                   <div className="flex flex-col gap-1">
                     <label className="text-xs font-bold text-brand-slate">Condition</label>
@@ -877,25 +870,13 @@ export default function AdminShopClient({
                   />
                 </label>
 
-                <label className="grid gap-1.5 text-xs font-bold text-brand-dark">
-                  Product Photo
-                  <div className="flex gap-3 items-center">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => setSimImageFile(e.target.files?.[0] || null)}
-                      className="rounded-xl border border-cream-border bg-cream-surface px-3 py-1.5 text-xs"
-                    />
-                    <span className="text-[11px] text-brand-muted">or URL below</span>
-                  </div>
-                  <input
-                    type="text"
-                    value={simImageUrl}
-                    onChange={(e) => setSimImageUrl(e.target.value)}
-                    placeholder="Optional image URL"
-                    className="rounded-xl border border-cream-border bg-cream-surface px-3 py-2 text-xs"
-                  />
-                </label>
+                <ImageUploadField
+                  name="simImageUrl"
+                  label="Product photo"
+                  uploadEndpoint="/api/product-upload"
+                  value={simImageUrl}
+                  onChange={setSimImageUrl}
+                />
 
                 <label className="grid gap-1.5 text-xs font-bold text-brand-dark">
                   WhatsApp Message Text (or Photo Caption)
@@ -1127,15 +1108,12 @@ WHATSAPP_APP_SECRET=abc...`}
                   />
                 </label>
 
-                <label className="grid gap-1.5 text-xs font-bold text-brand-dark sm:col-span-2">
-                  Image URL
-                  <input
-                    name="imageUrl"
-                    defaultValue={editingDraft.imageUrl}
-                    required
-                    className="rounded-xl border border-cream-border bg-cream-surface px-3 py-2 text-xs"
-                  />
-                </label>
+                <ImageUploadField
+                  name="imageUrl"
+                  label="Product image"
+                  uploadEndpoint="/api/product-upload"
+                  defaultValue={editingDraft.imageUrl}
+                />
 
                 <label className="grid gap-1.5 text-xs font-bold text-brand-dark sm:col-span-2">
                   Specs (comma or line separated)
