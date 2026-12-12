@@ -268,6 +268,13 @@ export default function AdminShopClient({
               </button>
 
               <Link
+                href="/admin/newsletter"
+                className="inline-flex items-center gap-2 rounded-xl border border-cream-border bg-white px-4 py-2.5 text-xs font-bold text-brand-slate hover:bg-cream-surface transition-colors"
+              >
+                Manage Newsletter
+              </Link>
+
+              <Link
                 href="/shop"
                 target="_blank"
                 className="inline-flex items-center gap-2 rounded-xl bg-teal-deep px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-dark transition-colors"

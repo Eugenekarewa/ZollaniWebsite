@@ -16,6 +16,7 @@ export default async function AdminAboutPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div><p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-brand">Zollani / Admin</p><h1 className="mt-2 text-4xl font-black text-brand-dark">About profiles</h1><p className="mt-2 text-sm text-brand-muted">Manage the owner and people customers see on the About page.</p></div>
           <div className="flex flex-wrap gap-3">
+            <a href="/admin/newsletter" className="rounded-xl border border-cream-border bg-white px-4 py-3 text-sm font-bold text-brand-dark">Newsletter signups</a>
             <a href="/admin/careers" className="rounded-xl border border-cream-border bg-white px-4 py-3 text-sm font-bold text-brand-dark">Manage careers</a>
             <a href="/admin/testimonials" className="rounded-xl border border-cream-border bg-white px-4 py-3 text-sm font-bold text-brand-dark">Review testimonials</a>
             <a href="/about" className="rounded-xl border border-cream-border bg-white px-4 py-3 text-sm font-bold text-brand-dark">View About page</a>
