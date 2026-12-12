@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { NewsletterSignup } from "@/components/forms/NewsletterSignup";
 import {
   Phone,
   MessageCircle,
@@ -15,6 +16,24 @@ export const Footer = () => {
   return (
     <footer className="bg-brand-dark text-cream-bg border-t-2 border-coral-brand relative print:hidden">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+        <section
+          aria-labelledby="newsletter-heading"
+          className="mb-14 grid gap-6 rounded-3xl border border-white/10 bg-white/5 p-6 sm:grid-cols-[1fr_1.1fr] sm:items-center sm:p-8"
+        >
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-coral-brand">
+              Zollani Tech updates
+            </p>
+            <h2 id="newsletter-heading" className="mt-2 text-2xl font-black text-white">
+              Stay in the loop
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-6 text-cream-bg/75">
+              Get practical tech tips and news about our repair, IT, and training services.
+            </p>
+          </div>
+          <NewsletterSignup />
+        </section>
+
         <div className="grid grid-cols-1 gap-12 border-b border-teal-brand/30 pb-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr] lg:gap-14">
           {/* Column 1: Brand & Promise */}
           <div className="max-w-sm space-y-5">

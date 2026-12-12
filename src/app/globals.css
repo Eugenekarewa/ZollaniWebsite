@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-teal-brand: #2E7472;
+  --color-teal-brand: #4D9291;
   --color-teal-dark: #205957;
   --color-teal-deep: #102F30;
   --color-teal-light: #5AA19D;
   --color-teal-subtle: #E7F2F0;
 
-  --color-coral-brand: #E97858;
+  --color-coral-brand: #F6917B;
   --color-coral-hover: #C95B3E;
   --color-coral-light: #FFF0EA;
   --color-coral-dark: #A7442F;
@@ -70,7 +70,7 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid #EE8B6C;
+  outline: 3px solid var(--color-coral-hover);
   outline-offset: 3px;
 }
 
@@ -80,7 +80,7 @@ select {
 }
 
 .surface-grid {
-  background-image: linear-gradient(rgba(46, 116, 114, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(46, 116, 114, 0.08) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(77, 146, 145, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 146, 145, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -125,7 +125,7 @@ select {
 
 /* Custom selection highlight */
 ::selection {
-  background-color: #EE8B6C;
+  background-color: var(--color-coral-brand);
   color: #FFFFFF;
 }
 
@@ -161,13 +161,13 @@ select {
   left: 0;
   right: 0;
   height: 24px;
-  background: radial-gradient(ellipse at center, rgba(238, 139, 108, 0.25) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(246, 145, 123, 0.25) 0%, transparent 70%);
   pointer-events: none;
 }
 
 /* Subtle glow badges */
 .badge-glow {
-  box-shadow: 0 0 16px rgba(238, 139, 108, 0.25);
+  box-shadow: 0 0 16px rgba(246, 145, 123, 0.25);
 }
 
 @keyframes gentle-drift {

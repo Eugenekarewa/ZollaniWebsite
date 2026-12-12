@@ -50,6 +50,7 @@ function createChainableDbMock(): any {
 
 let pool: Pool;
 let db: ReturnType<typeof drizzle<typeof schema>>;
+let databaseConfigured = false;
 
 if (process.env.DATABASE_URL) {
   try {
@@ -58,6 +59,7 @@ if (process.env.DATABASE_URL) {
       ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false },
     });
     db = drizzle(pool, { schema });
+    databaseConfigured = true;
   } catch {
     console.warn("[AI Studio] Database initialization failed — using mock");
     pool = {
@@ -75,7 +77,7 @@ if (process.env.DATABASE_URL) {
   db = createChainableDbMock();
 }
 
-export { pool, db };
+export { pool, db, databaseConfigured };
 
 let columnsMigrated = false;
 
@@ -184,5 +186,28 @@ export async function ensureCareersTables() {
     }
   } catch (err) {
     console.warn("[DB] Note on careers schema check:", err instanceof Error ? err.message : err);
+  }
+}
+
+let newsletterSubscribersTableEnsured = false;
+
+export async function ensureNewsletterSubscribersTable() {
+  if (newsletterSubscribersTableEnsured) return;
+  if (!databaseConfigured) {
+    throw new Error("DATABASE_URL is required to store newsletter subscriptions.");
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+        id text PRIMARY KEY,
+        email text NOT NULL UNIQUE,
+        consented_at timestamp NOT NULL DEFAULT now()
+      );
+    `);
+    newsletterSubscribersTableEnsured = true;
+  } finally {
+    client.release();
   }
 }
