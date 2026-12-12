@@ -6,6 +6,7 @@ const Analytics = () => null;
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 
@@ -92,7 +93,7 @@ export default function RootLayout({
         name: LEGAL_NAME,
         alternateName: SITE_NAME,
         url: siteUrl,
-        logo: `${siteUrl}/images/logo-badge.png`,
+        logo: `${siteUrl}/images/zollani-tech-logo-color.png`,
         image: [
           `${siteUrl}/images/hero-datacenter.jpg`,
           `${siteUrl}/images/hardware-motherboard.jpg`,
@@ -178,7 +179,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/images/logo-badge.png" />
+        <link rel="icon" href="/images/zollani-favicon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -215,6 +216,7 @@ window._linkedin_data_partner_ids.push(_linkedin_partner_id);
         suppressHydrationWarning
       >
         <CartProvider>
+          <ScrollReveal />
           <Navbar />
           <CartDrawer />
           <main className="flex-1 pb-16 md:pb-0">{children}</main>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -35,15 +35,35 @@ export const Navbar = () => {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenByScroll, setHiddenByScroll] = useState(false);
   const [isTrackerOpen, setIsTrackerOpen] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - lastScrollY.current;
+
+      setScrolled(currentScrollY > 20);
+      if (mobileMenuOpen || currentScrollY <= 80) {
+        setHiddenByScroll(false);
+        lastScrollY.current = currentScrollY;
+      } else if (Math.abs(scrollDelta) >= 8) {
+        if (scrollDelta > 0) {
+          setHiddenByScroll(true);
+        } else {
+          setHiddenByScroll(false);
+        }
+        lastScrollY.current = currentScrollY;
+      }
     };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -62,7 +82,12 @@ export const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300 print:hidden">
+    <header
+      className={`sticky top-0 z-50 w-full transition-transform duration-300 ease-in-out print:hidden ${
+        hiddenByScroll ? "-translate-y-full" : "translate-y-0"
+      }`}
+      onFocusCapture={() => setHiddenByScroll(false)}
+    >
       {/* Top Notification Bar */}
       <div className="bg-brand-dark text-cream-bg text-xs py-2 px-4 hidden md:block border-b border-coral-brand/40">
         <div className="max-w-7xl mx-auto flex justify-between items-center">

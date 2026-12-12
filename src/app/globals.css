@@ -203,6 +203,23 @@ main > section + section {
 .animate-rise-in-delay-3 { animation-delay: 360ms; }
 .animate-hand-wiggle { animation: hand-drawn-wiggle 4s ease-in-out infinite; }
 
+[data-scroll-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 650ms cubic-bezier(.22, .8, .24, 1),
+    transform 650ms cubic-bezier(.22, .8, .24, 1);
+  will-change: opacity, transform;
+}
+
+[data-scroll-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 650ms cubic-bezier(.22, .8, .24, 1),
+    transform 650ms cubic-bezier(.22, .8, .24, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
